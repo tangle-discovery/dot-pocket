@@ -1,0 +1,23 @@
+game-boy-test-roms-v7.0.zip SHA256 b9a9d7a1075aa35a3d07c07c34974048672d8520dca9e07a50178f5860c3832c
+All checks must pass for a ROM to pass.
+age-test-roms                      46 /   47
+blargg                             57 /   58
+bully                               1 /    1
+cgb-acid-hell                       1 /    1
+cgb-acid2                           1 /    1
+dmg-acid2                           1 /    1
+gambatte                         3484 / 3524
+gbmicrotest                       508 /  513
+little-things-gb                    2 /    2
+mbc3-tester                         1 /    1
+mealybug-tearoom-tests             35 /   35
+mooneye-test-suite                114 /  115
+mooneye-test-suite-wilbertpol     121 /  121
+rtc3test                            1 /    1
+same-suite                         78 /   78
+scribbltests                        7 /    8
+strikethrough                       1 /    1
+turtle-tests                        2 /    2
+6355 / 6409 individual checks
+9 unverified (counted as failures)
+4461 / 4510 ROMs passed

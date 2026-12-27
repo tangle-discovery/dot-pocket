@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Game Boy • Cartridge bench</title>
+<style>
+:root{color-scheme:dark;--bg:#141721;--fg:#fbf8ee;--soft:#b6c0d6;--highlight:#c2f67f;--rose:#ff9b92;--edge:#384052;--plate:#222737;--pad:clamp(15px,4vw,36px)}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--fg);max-width:996px;margin:auto;padding:var(--pad);font:16px/1.5 system-ui,sans-serif}
+h1{font-size:clamp(30px,5.2vw,52px);margin:.08em 0 .32em;letter-spacing:-.055em;line-height:1.15}
+small,label,b,output,button{font:600 13px/1.45 monospace;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}small,b,output{color:var(--highlight)}
+form{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}label{flex:auto}label:first-child{flex:2 1 210px}
+input,select,button{display:block;color:var(--fg);background:var(--plate);border:1px solid #59637a;padding:10px 12px;font:16px system-ui;border-radius:6px;margin-top:5px;width:100%;cursor:pointer}input{cursor:text}input::placeholder{color:var(--soft)}input:focus,select:focus,button:focus-visible{outline:2px solid var(--highlight)}
+article{padding:16px 0;border-bottom:1px solid var(--edge);display:grid;grid-template-columns:11em auto;gap:4px;overflow-wrap:anywhere;font:14px/1.56 monospace}i{color:var(--rose);font-style:normal}p{margin:0;color:var(--soft)}strong{color:var(--fg)}
+header,section{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;align-items:center}header{border-bottom:1px solid var(--edge);padding-bottom:12px;margin-bottom:12px}
+button{margin:16px 0}button:hover{border-color:var(--highlight)}[hidden]{display:none!important}
+section{font:13px/1.5 monospace;color:var(--soft);margin:20px 0 9px}canvas{display:block;width:100%;aspect-ratio:110/41;cursor:crosshair;touch-action:pan-y}figcaption{margin:6px 0;min-height:3.2em;font:13px/1.5 monospace;overflow-wrap:anywhere;color:var(--soft)}
+footer{margin:18px 0 25px;color:var(--soft);font-size:13px}aside{font:14px/1.5 monospace;margin:0 0 6px;color:var(--soft)}div>i{display:block;margin-top:5px}
+@media(max-width:660px){article{grid-template-columns:1fr}header{padding-bottom:8px}form{gap:8px}label:first-child{flex:1 1 100%}select{font-size:16px}label{min-width:0}label:nth-child(2){flex:2 1 40%}label:nth-child(3){flex:1 1 23%}figcaption{min-height:4.5em}}
+summary{color:var(--soft);cursor:pointer;padding:5px 0;font:13px/1.5 monospace}summary:hover,summary:focus{color:var(--highlight)}details>p{background:var(--plate);border-radius:5px;padding:10px;margin:5px 0;font-size:13px}em{font-style:normal;color:#ffcc76}section span:last-child{display:flex;gap:10px;flex-wrap:wrap}
+#openFile{position:absolute;opacity:0;width:1px;height:1px}#load{margin:15px 0 4px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}#load label,details button,#closeReplay{width:auto;flex:none;border:1px solid #a1dc71;color:#ccff8a;padding:9px 13px;border-radius:6px;cursor:pointer;margin:0;background:#253127;font:600 15px system-ui;letter-spacing:0;text-transform:none}#load label:focus-within{outline:2px solid white}#status{font-size:14px;flex:1 1 180px}#replay{padding:15px;border:1px solid var(--edge);border-radius:10px;margin:18px 0}#replay>header{flex-wrap:nowrap}#romLabel{overflow-wrap:anywhere}#lcds,#compare{display:flex;justify-content:center;gap:10px}#lcds>div,#compare{min-width:0}#compare{flex:2}#lcdwrap,#compare>div{flex:1;min-width:0;max-width:320px}#lcds canvas{aspect-ratio:10/9;image-rendering:pixelated;margin:6px 0;background:var(--plate)}#lcds b{font-size:12px}#live{font-size:14px}#measure{font:14px/1.6 monospace;white-space:pre-wrap}a{color:var(--highlight)}details button{margin-top:5px}#closeReplay{border-color:#56627f;background:var(--plate);color:var(--fg)}
+@media(max-width:620px){#lcds{display:block}#lcdwrap{margin:auto}#replay>header{align-items:start}#replay{padding:10px}#load{gap:8px}}
+#walk,#back{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}#walk button,#back button{width:auto;font-size:14px;padding:8px 12px;margin:0}#map:focus-visible{outline:2px solid var(--highlight)}#selectedPixel{position:absolute;border:2px solid #fff;box-shadow:0 0 0 2px #091122;width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}#diffWrap{position:relative}
+@media(max-width:620px){
+ #lcds.short,#lcds.short #compare{display:flex}
+ #lcds.short{gap:5px}#lcds.short #compare{gap:5px}#lcds.short b{font-size:10px;letter-spacing:0}
+ #lcds.long #compare{display:block}#lcds.long #compare>div{margin:auto}
+ #measure{font-size:12px;letter-spacing:-.02em}
+}
+
+#bytes{min-width:0;background:#111926;padding:14px;border-radius:10px;color:#dce8ff;margin:10px auto;max-width:640px}
+#bytes>div{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;font:600 14px system-ui}
+#bytes .same{color:#88e3b6}#bytes .different{color:#ff918b}
+#bytes pre{font:13px/1.6 monospace;overflow:auto;max-height:168px;tab-size:2;font-variant-ligatures:none;user-select:text}
+#bytes #byteExpected{color:#b0c0d8;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0}
+#bytes #byteText{padding:8px 0;border-bottom:1px solid #324159;margin:0}
+
+#rawCompare[hidden],#rawMove[hidden]{display:none}
+#rawCompare{padding:9px 0;gap:8px;border-bottom:1px solid #324159}
+#rawCompare label,#rawMove button{border-radius:8px;cursor:pointer;position:relative;color:#eeffdb;background:#293745;border:1px solid #556173;padding:9px 12px;font:600 13px system-ui}
+#rawCompare label{display:block;width:auto}
+#rawCompare label:focus-within{outline:2px solid #d9ff83}
+#rawMove button+button{margin-left:6px}
+#rawStatus{display:block;text-transform:none;letter-spacing:normal;flex-basis:100%;overflow-wrap:anywhere;color:#dce8ff;font:13px/1.45 system-ui}
+#captureFile{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;opacity:0}
+#byteText mark{background:#ff918b;color:#161e27;border-radius:2px}
+#bytes #byteText{font-size:12px;line-height:1.55;max-height:168px}
+#bytes #byteText i{font-style:normal;color:#8babc2}
+#bytes #byteText b{font-weight:500;color:#ffaaa0}
+@media(max-width:410px){#bytes{padding:10px}}
+
+#rawMove:not([hidden]),#jumpRow{display:flex;align-items:center}
+#jumpRow,#rawName{flex:1 0 100%;min-width:0;overflow-wrap:anywhere}
+#rawName{text-transform:none;letter-spacing:0;color:#b0c0d8;font:12px/1.4 monospace}
+#jumpByte{flex:1;min-width:0;font:14px monospace;padding:8px 10px}
+#goByte,#rawMove button{width:auto;flex:none;min-width:38px;padding:8px;margin:0 0 0 6px;font-size:14px}
+#byteText [data-offset]{cursor:pointer;padding:2px 1px}
+#byteText [data-offset]:hover{background:#d7ff83;color:#161e27}
+@media(max-width:360px){#rawCompare label{font-size:11px;padding:9px 6px}}
+</style>
+<header><small>Game Boy &nbsp;/&nbsp; Test ROMs</small><small>Release 7.0</small></header>
+<h1>Cartridge bench</h1><p id="summary"></p>
+<div id="load"><label><input id="openFile" type="file" accept=".gb,.gbc,.zip">Open ROM or ZIP</label><p id="status" role="status">Drop a v7.0 test cartridge to replay it. The release ZIP also shows reference pictures.</p></div>
+<div id="replay" hidden>
+<header><strong id="romLabel"></strong><button id="closeReplay">Close</button></header>
+<div id="lcds"><div id="lcdwrap"><b>Live replay</b><canvas id="actual" width="160" height="144"></canvas></div>
+<div id="compare" hidden><div><b>Reference</b><canvas id="ref" width="160" height="144"></canvas></div><div><b>Difference</b><div id="diffWrap"><canvas id="diff" width="160" height="144"></canvas><span id="selectedPixel" hidden></span></div></div></div></div>
+<div id="bytes" hidden><div><b id="byteLabel"></b><span id="byteMatch"></span></div><pre id="byteText"></pre>
+<div id="rawCompare" hidden>
+ <div id="jumpRow"><input id="jumpByte" maxlength="6" aria-label="Hex offset or source address prefixed with $" placeholder="009C or $FE9C" spellcheck="false"><button id="goByte">Go</button></div>
+ <small id="rawName"></small>
+ <label><input type="file" id="captureFile" accept=".dump,.bin">Open capture</label>
+ <div id="rawMove" hidden><button id="beforeByte" aria-label="Previous differing byte">←</button><button id="afterByte" aria-label="Next differing byte">→</button></div>
+ <output id="rawStatus"></output>
+</div><pre id="byteExpected"></pre></div>
+<p id="live"></p><div id="measure"></div><div id="walk" hidden><button id="prevPixel" aria-label="Previous differing pixel">←</button><small id="position"></small><button id="nextPixel" aria-label="Next differing pixel">→</button></div>
+</div>
+<section><span>One square per test</span><span id="key"></span></section>
+<canvas id="map" tabindex="0" aria-label="Cartridges in file order. Move with arrows, then press Enter to inspect a result."></canvas>
+<figcaption id="hint"></figcaption>
+<form onsubmit="return false">
+<label>Find a test<input id="q" type="search" placeholder="Name, chip, reason or FE9C" autocomplete="off"></label>
+<label>Suite<select id="suite"><option value="">All suites</option></select></label>
+<label id="judge">Result<select id="result"><option value="">All results</option><option value="true">Passed</option><option value="false">All misses</option><option value="miss">Failed checks</option><option value="none">Unverified</option></select></label>
+</form>
+<div id="back"><output id="count" aria-live="polite"></output><button id="clear" hidden>Show all</button></div>
+<main></main><button id="more" hidden>Show more</button>
+<footer>File names from the Game Boy Test Roms v7.0 release. The public GB Emulator Shootout uses a different selection. Saved verdicts come from the native runner. Live replays show the screen and available register or memory readings at the recorded time. They leave the verdicts unchanged. <a href="data:text/plain;base64,@@NOTICE@@" download="Licences.txt">Licences</a></footer>
+<script>
+const rows=@@DATA@@, el=id=>document.getElementById(id), main=document.querySelector('main');
+const map=el('map'),ctx=map.getContext('2d'),q=el('q'),suite=el('suite'),result=el('result');
+const suites=[...new Set(rows.map(r=>r.suite))].sort(),scored=rows.filter(x=>typeof x.pass==='boolean'),passed=scored.filter(x=>x.pass);
+const fmt=n=>n.toLocaleString('en-US');
+const hues=['#c1f581','#ffc096','#99dcfd','#eb95cb','#d5c4ff','#efde89','#7fc6e3','#b3e6a7','#f396ab','#a3a0fa','#aff3da','#f4ae69','#bbd7ea','#c6d685','#7adbda','#ffa398','#e7b1fd','#cec293'];
+const unverified=r=>r.checks?.some(c=>c.oracle==='unverified');
+const missing=scored.filter(unverified);
+const tint=x=>unverified(x)?'#ffcc76':x.pass===false?'#ff9b92':x.pass?'#c2f67f':scored.length?'#818ea7':hues[suites.indexOf(x.suite)%hues.length];
+let matches=[],selected=new Set(),shown=0,index=-1;
+const hint=scored.length?'Select a square to find its test.':'Select a square to find its test. Colours mark different suites.';
+el('summary').textContent=fmt(rows.length)+' ROMs in '+suites.length+' suites. '+(scored.length?fmt(passed.length)+' passed.'+(missing.length?' '+fmt(missing.length)+' unverified results count as misses.':''):'Inventory only. No scores yet.');
+el('judge').hidden=!scored.length;
+if(scored.length)el('key').innerHTML='<b>■ Pass</b><i>■ Fail</i>'+(missing.length?'<em>■ Unverified</em>':'')+(scored.length<rows.length?'<span>■ Pending</span>':'');else el('key').textContent='Grouped by suite';
+for(const s of suites)suite.add(new Option(s+' ('+fmt(rows.filter(r=>r.suite===s).length)+')',s));
+const cols=110,height=Math.ceil(rows.length/cols);
+map.style.aspectRatio=cols+'/'+height;
+function draw(){
+ const w=Math.round(map.getBoundingClientRect().width*devicePixelRatio);map.width=w;map.height=Math.round(w*height/cols);
+ const unit=w/cols,gap=Math.max(1,Math.round(unit*.22));
+ for(let i=0;i<rows.length;i++){
+  const x=i%cols,y=Math.floor(i/cols),l=Math.round(x*unit),t=Math.round(y*unit);
+  ctx.fillStyle=selected.has(rows[i])?tint(rows[i]):'#303544';ctx.fillRect(l,t,Math.max(1,Math.round((x+1)*unit)-l-gap),Math.max(1,Math.round((y+1)*unit)-t-gap));
+ }
+ if(index>=0){ctx.lineWidth=Math.max(1,Math.round(2*devicePixelRatio));ctx.strokeStyle='#fff';ctx.strokeRect(index%cols*unit-gap,Math.floor(index/cols)*unit-gap,unit+gap,unit+gap)}
+}
+new ResizeObserver(draw).observe(map);
+function point(e){
+ const r=map.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*cols),y=Math.floor((e.clientY-r.top)/r.height*height);return x+y*cols;
+}
+function highlight(i){index=rows[i]?i:-1;const row=rows[index];el('hint').textContent=row?(unverified(row)?'UNVERIFIED • ':row.pass===true?'PASS • ':row.pass===false?'FAIL • ':'')+row.rom:hint;draw()}
+map.onpointermove=e=>{if(e.pointerType==='mouse'&&index!==point(e))highlight(point(e))};
+map.onpointerleave=()=>highlight(-1);
+map.onclick=e=>pick(point(e));
+map.onkeydown=e=>{
+ const here=index<0?rows.indexOf(matches[0]):index;
+ if(here<0)return;
+ if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(here);return}
+ const by={ArrowLeft:-1,ArrowRight:1,ArrowUp:-cols,ArrowDown:cols}[e.key];
+ if(by){e.preventDefault();highlight(Math.max(0,Math.min(rows.length-1,here+by)))}
+};
+function display(){
+ const part=matches.slice(shown,shown+100);
+ for(const row of part){
+  const a=document.createElement('article'),flag=document.createElement(row.pass===false?'i':'b'),div=document.createElement('div');
+  flag.style.color=tint(row);flag.textContent=(unverified(row)?'UNVERIFIED · ':row.pass===false?'FAIL · ':row.pass?'PASS · ':'')+(row.model||row.suite);
+  div.textContent=row.rom;
+  if(row.why){let info=document.createElement('i');info.textContent=row.why;div.append(info)}
+  if(row.checks?.length){
+   const d=document.createElement('details'),summary=document.createElement('summary');
+   summary.textContent='View '+row.checks.length+' check'+(row.checks.length>1?'s':'');d.append(summary);
+   for(const c of row.checks){
+    const p=document.createElement('p'),b=document.createElement('strong');
+    b.textContent=c.model+' • '+c.oracle+(c.dots!=null?' • '+fmt(c.dots)+' dots':'');
+    p.append(b);
+    if(c.oracle!=='unverified'){
+     p.append(document.createElement('br'),'Expected '+c.expect,document.createElement('br'),'Observed '+(c.got??'no reading'))
+    }else p.append(document.createElement('br'),c.expect)
+    if(source&&(!source.row||source.row===row)){
+     const b=document.createElement('button');b.textContent='Replay check';b.onclick=()=>replay(row,row.checks.indexOf(c));p.append(b)
+    }
+    d.append(p)
+   }
+   if(matches.length<5)d.open=true;
+   div.append(d)
+  }
+  a.append(flag,div);main.append(a)
+ }
+ shown+=part.length;el('more').hidden=shown>=matches.length;
+}
+const search=rows.map(r=>[r.rom,r.model,r.why,...r.checks.map(c=>c.oracle)].join(' ').toLowerCase());
+function filter(){
+ let tokens=q.value.trim().toLowerCase().split(/\s+/);
+ matches=rows.filter((r,i)=>(!suite.value||r.suite===suite.value)&&(!result.value||String(r.pass)===result.value||result.value==='miss'&&r.pass===false&&!unverified(r)||result.value==='none'&&unverified(r))&&tokens.every(t=>search[i].includes(t)||addressHit(r,t)));
+ el('clear').hidden=!q.value&&!suite.value&&!result.value;selected=new Set(matches);shown=0;main.replaceChildren();
+ el('count').textContent=fmt(matches.length)+' matching test'+(matches.length===1?'':'s')+(scored.length?' • '+fmt(matches.filter(r=>r.pass).length)+' passed':'');
+ display();highlight(-1);
+}
+el('clear').onclick=()=>{q.value=suite.value=result.value='';filter();stop()};
+@@REPLAY@@
+document.querySelector('form').oninput=()=>{stop();filter()};el('more').onclick=display;
+
+filter()
+</script></html>

@@ -1,0 +1,3 @@
+53 and A6 exchanged. Both interrupts fired. Mid-byte restore reproduced both final states.
+CGB fast clock with three leading NOPs on the receiver exchanged 53 and A6.
+4096 bytes matched in each direction. A fresh pair resumed at dot 152133 and matched both final states. Invalid paired restore left both consoles intact.

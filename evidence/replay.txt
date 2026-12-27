@@ -1,0 +1,4 @@
+{"wasm":"267ba800b0d8b4d33be43c5706544d8fd929ef027c609de99ee1d2af2b401339","game":"045ccf8dfee9a9295ac36f185ac164ad1bea8c3fc81bd244d3ecfc42a2679e6a"}
+{"pass":1,"dots":2516582400,"frames":35836,"changes":2135,"distinctSampledImages":299,"bytes":272497,"sha256":"e256113f05a29f24bcc6b9ca139de1e65338078708310bee263f03c38a31fae8"}
+{"pass":2,"dots":2516582400,"frames":35836,"changes":2135,"distinctSampledImages":299,"bytes":272497,"sha256":"e256113f05a29f24bcc6b9ca139de1e65338078708310bee263f03c38a31fae8"}
+Matched 299 intermediate states and every final byte. A damaged save was rejected.

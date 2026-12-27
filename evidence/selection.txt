@@ -1,0 +1,32 @@
+scripts 0 object
+Verified v7.0 ZIP. Select a square or open a row to replay a check.
+Address search [ 16, '+009C  ·  $FE9C  ·  Read FF' ]
+390 [
+  '156 of 301  ·  +009C  ·  $FE9C  ·  Read FF  ·  Capture 44',
+  '156 of 301  ·  +009C  ·  $FE9C  ·  Read FF  ·  Capture 44',
+  '157 of 301  ·  +009D  ·  $FE9D  ·  Read EF  ·  Capture 05',
+  '156 of 301  ·  +009C  ·  $FE9C  ·  Read FF  ·  Capture 44',
+  317,
+  317,
+  'fexx_ffxx_dumper_dmg08.bin'
+]
+Address search [ 16, '+009C  ·  $FE9C  ·  Read FF' ]
+320 [
+  '156 of 301  ·  +009C  ·  $FE9C  ·  Read FF  ·  Capture 44',
+  '156 of 301  ·  +009C  ·  $FE9C  ·  Read FF  ·  Capture 44',
+  '157 of 301  ·  +009D  ·  $FE9D  ·  Read EF  ·  Capture 05',
+  '156 of 301  ·  +009C  ·  $FE9C  ·  Read FF  ·  Capture 44',
+  248,
+  248,
+  'fexx_ffxx_dumper_dmg08.bin'
+]
+Address search [ 16, '+009C  ·  $FE9C  ·  Read FF' ]
+1350 [
+  '156 of 301  ·  +009C  ·  $FE9C  ·  Read FF  ·  Capture 44',
+  '156 of 301  ·  +009C  ·  $FE9C  ·  Read FF  ·  Capture 44',
+  '157 of 301  ·  +009D  ·  $FE9D  ·  Read EF  ·  Capture 05',
+  '156 of 301  ·  +009C  ·  $FE9C  ·  Read FF  ·  Capture 44',
+  612,
+  612,
+  'fexx_ffxx_dumper_dmg08.bin'
+]

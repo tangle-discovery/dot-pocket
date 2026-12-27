@@ -1,0 +1,66 @@
+From the candidate 13 source ZIP in a new directory, with no local collection archive
+
+sh run.sh --jobs 2
+game-boy-test-roms-v7.0.zip SHA256 b9a9d7a1075aa35a3d07c07c34974048672d8520dca9e07a50178f5860c3832c
+All checks must pass for a ROM to pass.
+age-test-roms                      46 /   47
+blargg                             57 /   58
+bully                               1 /    1
+cgb-acid-hell                       1 /    1
+cgb-acid2                           1 /    1
+dmg-acid2                           1 /    1
+gambatte                         3484 / 3524
+gbmicrotest                       508 /  513
+little-things-gb                    2 /    2
+mbc3-tester                         1 /    1
+mealybug-tearoom-tests             35 /   35
+mooneye-test-suite                114 /  115
+mooneye-test-suite-wilbertpol     121 /  121
+rtc3test                            1 /    1
+same-suite                         78 /   78
+scribbltests                        7 /    8
+strikethrough                       1 /    1
+turtle-tests                        2 /    2
+6355 / 6409 individual checks
+9 unverified (counted as failures)
+4461 / 4510 ROMs passed
+
+The fresh score.json matched the release byte for byte. The captured standard output matched log.txt.
+The independent board run used sh board.sh --offline --cache <verified ZIP directory> -j 2 in the extracted copy. The rebuilt board.json matched byte for byte.
+The standalone player's bytes, machine and native scoring code are unchanged by the later additions to the bench.
+
+SHA-256
+08b58586314921d3b5459cd234169a3589037406690b38bc1cebbffa5dcfd54c  index.html
+267ba800b0d8b4d33be43c5706544d8fd929ef027c609de99ee1d2af2b401339  core/machine.wasm
+1098980cf51bf12f13cf0ea2dcef6b3cda354ba5c9d82e616c2e6a693ceb7dea  score.json
+ea10ab1d7211ba5d1b123b98eb19758372d80ad1644b3f5072ec25d630f5933e  board.json
+1467fd9334ff34da23de28034057c9ca1b597aa78d133fcaea0b9ea562cc99b2  log.txt
+
+A second extraction after adding capture navigation rebuilt the player, bench, module and all three games from source. The tool versions below are Zig, Python and Node. The commands are in core/README.md and capture/README.md.
+
+0.14.1
+Python 3.12.14
+v22.24.0
+Wasm rebuilt byte for byte
+Orbit.gbc | 32768 bytes | 16900 bytes free
+background 239
+objects 122
+Bloom.gb 32768 bytes
+Three cartridges rebuilt byte for byte
+Player rebuilt byte for byte
+4510 ROMs, 4461 passed
+Bench rebuilt byte for byte
+CGB fast clock with three leading NOPs on the receiver exchanged 53 and A6.
+4096 bytes matched in each direction. A fresh pair resumed at dot 152133 and matched both final states. Invalid paired restore left both consoles intact.
+
+SHA-256
+70d053aa7385a5e4dc3a4ce1762a51c4f4948e7926e98dd391b9d0dc4fb5c474  bench.html
+96f9aad1ceb9482d48a7de04e98d67564c4b6a51f628393c31a92dd066314b79  games/Bloom.gb
+98071e55e3a898f47963e0aeddf9e41217f49e401fc9e2e09ff72b2a84ed000d  games/Drift.gb
+045ccf8dfee9a9295ac36f185ac164ad1bea8c3fc81bd244d3ecfc42a2679e6a  games/Orbit.gbc
+
+After adding direct address search, the updated bench also rebuilt byte for byte.
+6927958fd8b98e2afa9c8a4cb09c2e0b95d4df24ce8a34191de2e289494316f8  bench.html
+
+The revision preserving the selected byte after loading a reference also rebuilt identically.
+4769ee833f0684b81068084aa7e945159c87f1c9c3cdefeeb0a3077809e5c993  bench.html

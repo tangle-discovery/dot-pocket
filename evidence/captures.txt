@@ -1,0 +1,33 @@
+fexx_ffxx_dumper_dmg08.bin 1 of 301  ·  +0000  ·  $FE00  ·  Read FD  ·  Capture BB
+fexx_ffxx_dumper_cgb.bin 1 of 234  ·  +00A0  ·  $FEA0  ·  Read 75  ·  Capture 08
+fexx_read_reset_set_dumper_dmg08.bin 1 of 160  ·  +0000  ·  $FE00  ·  Read FD  ·  Capture BB
+fexx_read_reset_set_dumper_cgb.bin 1 of 96  ·  +00A0  ·  $FEA0  ·  Read 75  ·  Capture 08
+ioregs_reset_dumper_dmg08.bin match
+ioregs_reset_dumper_cgb.bin match
+oamdma/oamdma_src80_oambusy_dumper_1.dump match
+oamdma/oamdma_src80_oambusy_dumper_1_dmg08.dump 1 of 27  ·  +0004  ·  $FE04  ·  Read 04  ·  Capture 00
+oamdma/oamdma_srcC0_oambusy_dumper_1.dump match
+oamdma/oamdmasrc8000_gdmasrcC000_2xgdmalen09_oamdumper_1.dump 1 of 5  ·  +0001  ·  $FE01  ·  Read FF  ·  Capture 02
+oamdma/oamdmasrc8000_gdmasrcC000_2xgdmalen09_vramdumper_1.dump match
+oamdma/oamdmasrcC000_gdmasrc0000_gdmalen04_oamdumper_1.dump 1 of 96  ·  +00A0  ·  $FEA0  ·  Read 75  ·  Capture 18
+oamdma/oamdmasrcC000_gdmasrc0000_gdmalen04_oamdumper_ds_1.dump 1 of 96  ·  +00A0  ·  $FEA0  ·  Read 75  ·  Capture 18
+oamdma/oamdmasrcC000_gdmasrc0000_gdmalen13_oamdumper_ds_1.dump 1 of 96  ·  +00A0  ·  $FEA0  ·  Read 75  ·  Capture 08
+oamdma/oamdmasrcC000_gdmasrc0000_gdmalen13_vramdumper_ds_1.dump 1 of 48  ·  +0140  ·  $8140  ·  Read FC  ·  Capture 00
+oamdma/oamdmasrcC000_gdmasrcC000_2xgdmalen09_oamdumper_1.dump 1 of 4  ·  +0001  ·  $FE01  ·  Read FF  ·  Capture 02
+oamdma/oamdmasrcC000_gdmasrcC000_2xgdmalen09_vramdumper_1.dump match
+oamdma/oamdmasrcC000_gdmasrcC000_gdmalen09_oamdumper_1.dump match
+oamdma/oamdmasrcC000_gdmasrcC000_gdmalen09_vramdumper_1.dump match
+oamdma/oamdmasrcC000_gdmasrcC000_gdmalen13_oamdumper_1.dump 1 of 48  ·  +00A0  ·  $FEA0  ·  Read 75  ·  Capture 18
+oamdma/oamdmasrcC000_gdmasrcC000_gdmalen13_oamdumper_2.dump 1 of 48  ·  +00A0  ·  $FEA0  ·  Read 75  ·  Capture 18
+oamdma/oamdmasrcC000_gdmasrcC000_gdmalen13_oamdumper_ds_1.dump 1 of 96  ·  +00A0  ·  $FEA0  ·  Read 75  ·  Capture 08
+oamdma/oamdmasrcC000_gdmasrcC000_gdmalen13_oamdumper_ds_2.dump 1 of 96  ·  +00A0  ·  $FEA0  ·  Read 75  ·  Capture 18
+oamdma/oamdmasrcC000_gdmasrcC000_gdmalen13_oamdumper_ds_3.dump 1 of 96  ·  +00A0  ·  $FEA0  ·  Read 75  ·  Capture 18
+oamdma/oamdmasrcC000_gdmasrcC000_gdmalen13_vramdumper_1.dump 1 of 48  ·  +0140  ·  $8140  ·  Read FC  ·  Capture 00
+oamdma/oamdmasrcC000_gdmasrcC000_gdmalen13_vramdumper_ds_1.dump 1 of 48  ·  +0140  ·  $8140  ·  Read FC  ·  Capture 00
+oamdma/oamdmasrcC000_gdmasrcC0F0_gdmalen13_oamdumper_1.dump 1 of 56  ·  +0001  ·  $FE01  ·  Read FF  ·  Capture 00
+oamdma/oamdmasrcC000_gdmasrcC0F0_gdmalen13_vramdumper_1.dump 1 of 64  ·  +0110  ·  $8110  ·  Read FF  ·  Capture 00
+vram_dumper_dmg08.bin match
+vram_dumper_cgb.bin match
+wram_dumper_dmg08.bin 1 of 4,230  ·  +0000  ·  $C000  ·  Read 00  ·  Capture 08
+wram_dumper_cgb.bin 1 of 5,711  ·  +0000  ·  $C000  ·  Read FE  ·  Capture FF
+32 register or memory readings, 0 differences between native and browser output.

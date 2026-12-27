@@ -1,0 +1,300 @@
+{
+ "page": "../index.html",
+ "out": "..",
+ "width": 432,
+ "height": 540,
+ "scale": 2.5,
+ "fps": 30,
+ "poster": 0.2,
+ "ready": "!!globalThis.pocket?.machine",
+ "scenes": [
+  {
+   "seconds": 3.2,
+   "warm": 0.5,
+   "actions": [
+    [
+     -0.5,
+     "game",
+     "Orbit"
+    ],
+    [
+     -0.5,
+     "down",
+     "KeyX"
+    ],
+    [
+     0.2,
+     "down",
+     "ArrowRight"
+    ],
+    [
+     0.74,
+     "up",
+     "ArrowRight"
+    ],
+    [
+     0.95,
+     "down",
+     "ArrowLeft"
+    ],
+    [
+     2.1,
+     "up",
+     "ArrowLeft"
+    ],
+    [
+     2.1,
+     "down",
+     "ArrowRight"
+    ]
+   ],
+   "height": 832,
+   "top": 92
+  },
+  {
+   "seconds": 2.8,
+   "warm": 3.7,
+   "actions": [
+    [
+     -3.7,
+     "game",
+     "Orbit"
+    ],
+    [
+     -3.7,
+     "down",
+     "KeyX"
+    ],
+    [
+     -3.0,
+     "down",
+     "ArrowRight"
+    ],
+    [
+     -2.46,
+     "up",
+     "ArrowRight"
+    ],
+    [
+     -2.25,
+     "down",
+     "ArrowLeft"
+    ],
+    [
+     -1.1,
+     "up",
+     "ArrowLeft"
+    ],
+    [
+     -1.1,
+     "down",
+     "ArrowRight"
+    ],
+    [
+     0.15,
+     "up",
+     "ArrowRight"
+    ],
+    [
+     0.15,
+     "down",
+     "KeyR"
+    ],
+    [
+     1.35,
+     "up",
+     "KeyR"
+    ],
+    [
+     1.5,
+     "down",
+     "ArrowLeft"
+    ],
+    [
+     2.5,
+     "up",
+     "ArrowLeft"
+    ]
+   ]
+  },
+  {
+   "seconds": 4.8,
+   "warm": 0.25,
+   "actions": [
+    [
+     -0.25,
+     "game",
+     "Drift"
+    ],
+    [
+     -0.2,
+     "down",
+     "KeyX"
+    ],
+    [
+     0.4,
+     "up",
+     "KeyX"
+    ],
+    [
+     0.9,
+     "down",
+     "ArrowRight"
+    ],
+    [
+     1.2,
+     "up",
+     "ArrowRight"
+    ],
+    [
+     1.4,
+     "down",
+     "ArrowLeft"
+    ],
+    [
+     1.95,
+     "up",
+     "ArrowLeft"
+    ],
+    [
+     2.7,
+     "down",
+     "ArrowRight"
+    ],
+    [
+     3.1,
+     "up",
+     "ArrowRight"
+    ],
+    [
+     3.6,
+     "down",
+     "ArrowLeft"
+    ],
+    [
+     4,
+     "up",
+     "ArrowLeft"
+    ]
+   ]
+  },
+  {
+   "seconds": 3.3,
+   "warm": 0.25,
+   "actions": [
+    [
+     -0.25,
+     "game",
+     "Bloom"
+    ],
+    [
+     -0.2,
+     "down",
+     "ArrowRight"
+    ],
+    [
+     0.55,
+     "down",
+     "KeyX"
+    ],
+    [
+     0.87,
+     "up",
+     "KeyX"
+    ],
+    [
+     1.4,
+     "down",
+     "KeyX"
+    ],
+    [
+     1.7,
+     "up",
+     "KeyX"
+    ],
+    [
+     2.5,
+     "down",
+     "KeyX"
+    ],
+    [
+     2.8,
+     "up",
+     "KeyX"
+    ]
+   ],
+   "height": 832,
+   "top": 92
+  },
+  {
+   "seconds": 4.5,
+   "warm": 0.25,
+   "actions": [
+    [
+     -0.25,
+     "game",
+     "Orbit"
+    ],
+    [
+     -0.2,
+     "down",
+     "KeyX"
+    ],
+    [
+     0.4,
+     "click",
+     "#scope"
+    ],
+    [
+     0.6,
+     "click",
+     "#enlarge"
+    ],
+    [
+     0.8,
+     "down",
+     "ArrowRight"
+    ],
+    [
+     1.5,
+     "up",
+     "ArrowRight"
+    ],
+    [
+     2,
+     "down",
+     "ArrowLeft"
+    ],
+    [
+     3.2,
+     "up",
+     "ArrowLeft"
+    ],
+    [
+     3.4,
+     "click",
+     "#scope"
+    ],
+    [
+     3.6,
+     "down",
+     "ArrowRight"
+    ]
+   ],
+   "height": 1030,
+   "top": 155,
+   "hideRate": true,
+   "reframes": [
+    [
+     0.4,
+     456
+    ],
+    [
+     3.4,
+     155
+    ]
+   ]
+  }
+ ],
+ "mobile": true
+}

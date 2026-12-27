@@ -1,0 +1,12 @@
+Reader development check on the build that passed 4,216 ROMs
+
+node capture/audit.mjs game-boy-test-roms-v7.0.zip --glyphs --all
+Chromium 156.0.8078.47
+4674 glyph readings, 0 differences between native and browser output.
+
+This compares the live reading of each masked LCD strip with the recorded native reading. Both can disagree with the expected result. The narrow phone layout was revised after this run. Re-run the command to test a newer bench.
+
+SHA-256
+80cb32d2447bd743f0351d84b2ce37c2f3e7f739251574b56738d127a3fdf373  core/machine.wasm
+547b0f8f57d628a01b9b3ddd230e5273d98e3d631563c998c3b057fc5b988804  bench.html
+e2b015768cf02944835264d82d632bba73ef23dd03922da1e6472f52762c000d  score.json

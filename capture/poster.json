@@ -1,0 +1,27 @@
+{
+ "page": "../index.html",
+ "out": "..",
+ "cover": true,
+ "width": 1200,
+ "height": 830,
+ "scale": 1.5,
+ "ready": "!!globalThis.pocket?.machine",
+ "scenes": [
+  {
+   "seconds": 0.1,
+   "warm": 0.5,
+   "actions": [
+    [
+     -0.5,
+     "game",
+     "Orbit"
+    ],
+    [
+     -0.5,
+     "down",
+     "KeyX"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+Orbit • two hours of emulated time per run
+Both programs used the released module on the same computer. This is a comparison of different hosts for the WebAssembly code. No second physical computer or different processor architecture was tested.
+The offline browser takes steps of 70,224 dots except the final partial step. Node divides each step at a changing position and reloads into a fresh instance at each minute boundary. Neither run depends on time of day.
+The two output records matched byte for byte. The sequence digest covers all the intermediate complete state digests. The second digest is for the final state. These are compared as digests. See replay.txt for the separate ten-minute byte comparison.
+
+node check/host.mjs
+Chrome/156.0.8078.47
+{"wasm":"267ba800b0d8b4d33be43c5706544d8fd929ef027c609de99ee1d2af2b401339","game":"045ccf8dfee9a9295ac36f185ac164ad1bea8c3fc81bd244d3ecfc42a2679e6a"}
+{"dots":30198988800,"frames":430038,"changes":25609,"distinctSampledImages":3290,"checkpoints":3584,"sequence":"574c896974579e54b782d8b5edff8ae92052d4bc9bb009324835dde0a71517d6","bytes":272497,"sha256":"15c2863a8396940b74a5d6df8c1e433ca4c8eac40ee15399cf705c03d94538a1"}
+
+node check/replay.cjs --hours split
+v22.24.0
+{"wasm":"267ba800b0d8b4d33be43c5706544d8fd929ef027c609de99ee1d2af2b401339","game":"045ccf8dfee9a9295ac36f185ac164ad1bea8c3fc81bd244d3ecfc42a2679e6a"}
+{"dots":30198988800,"frames":430038,"changes":25609,"distinctSampledImages":3290,"checkpoints":3584,"sequence":"574c896974579e54b782d8b5edff8ae92052d4bc9bb009324835dde0a71517d6","bytes":272497,"sha256":"15c2863a8396940b74a5d6df8c1e433ca4c8eac40ee15399cf705c03d94538a1"}

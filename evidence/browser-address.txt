@@ -1,0 +1,16 @@
+Chromium 156.0.8078.47
+node capture/audit.mjs game-boy-test-roms-v7.0.zip --all --captures=path/to/test/hwtests
+32 register or memory readings, 0 differences between native and browser output.
+
+node capture/audit.mjs game-boy-test-roms-v7.0.zip --all --rgb
+516 PNG comparisons, 0 differences between native and browser mismatch counts.
+516 full RGB comparisons, 0 frames with a difference between native and browser output.
+node capture/audit.mjs game-boy-test-roms-v7.0.zip --all --glyphs
+4686 glyph readings, 0 differences between native and browser output.
+
+SHA-256
+267ba800b0d8b4d33be43c5706544d8fd929ef027c609de99ee1d2af2b401339  core/machine.wasm
+08b58586314921d3b5459cd234169a3589037406690b38bc1cebbffa5dcfd54c  index.html
+6927958fd8b98e2afa9c8a4cb09c2e0b95d4df24ce8a34191de2e289494316f8  bench.html
+1098980cf51bf12f13cf0ea2dcef6b3cda354ba5c9d82e616c2e6a693ceb7dea  score.json
+ea10ab1d7211ba5d1b123b98eb19758372d80ad1644b3f5072ec25d630f5933e  board.json

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#191a49">
+<title>Dot Pocket · Game Boy &amp; Color</title>
+<style>/*STYLE*/</style>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+<section id="device" aria-label="Dot Pocket">
+ <div class="rim"></div>
+ <div class="glass"><div class="reflection"></div>
+ <div class="port"><canvas id="lcd" width="160" height="144" aria-label="Game display"></canvas></div>
+ <i id="led"></i>
+ <div class="logo"><svg width="58" height="17" viewBox="0 0 58 17" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 0H15L19 4L17 13L13 17H0ZM8 4L6 13H10L12 11L13 6L12 4ZM24 0H36L39 3L37 14L33 17H21L18 14L20 4ZM27 4L26 5L24.5 12L25.5 13H29.5L31 12L32.5 5L31.5 4ZM40 0H58L57 5H51L49 17H43L45 5H39Z"/></svg><span>POCKET</span><b></b><b></b><b></b><b></b></div>
+ </div>
+ <div class="padwell"></div>
+ <div id="pad" aria-label="Directional pad" role="group">
+  <div class="cross shadow"></div><div class="cross top"><i></i><i></i><i></i><i></i></div>
+  <button data-bit="4" aria-label="Up"></button><button data-bit="8" aria-label="Down"></button><button data-bit="2" aria-label="Left"></button><button data-bit="1" aria-label="Right"></button>
+ </div>
+ <div class="duo"><button class="round" data-bit="32" aria-label="B · Z">B</button><button class="round" data-bit="16" aria-label="A · X">A</button></div>
+ <div id="aux"><button data-bit="64" aria-label="Select · Shift">SELECT</button><button data-bit="128" aria-label="Start · Enter">START</button></div>
+ <div class="vents"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</section>
+<nav id="shelf" aria-label="Games"></nav>
+<nav id="tools" aria-label="Console controls">
+ <button id="file" aria-label="Open a .gb or .gbc file" data-tip="Open ROM"><svg viewBox="0 0 24 24"><path d="M3 19V5a1 1 0 0 1 1-1h5l3 3h8a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><path d="M12 10v7m-3.5-3.5h7"/></svg></button>
+ <button id="sound" data-tip="Sound · M" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="on" d="M16 9a5 5 0 0 1 0 6m2.8-9a9 9 0 0 1 0 12"/><path class="off" d="M16.5 10l4 4m0-4-4 4"/></svg></button>
+ <button id="pause" data-tip="Pause · Space" aria-label="Pause" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="off" fill="currentColor" d="M6 5h3v14H6Zm9 0h3v14h-3Z"/><path class="on" fill="currentColor" d="M7 4l13 8-13 8Z"/></svg></button>
+ <button id="rewind" data-tip="Hold to rewind · R" aria-label="Hold to rewind"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 5 3 12l9 7Zm9 0-9 7 9 7Z"/></svg></button>
+ <button id="saves" data-tip="Saves · K" aria-label="Saves and settings"><svg viewBox="0 0 24 24"><path d="M4 3h13l4 4v14H3V3zM8 3v6h8V3M7 21v-8h10v8"/><path d="M13 5v2"/></svg></button>
+ <button id="scope" data-tip="Look inside · I" aria-label="Look inside" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3m6-3v3m-6 14v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9Z"/></svg></button>
+ <button id="help" aria-label="Controls and saves" data-tip="Controls · ?"><svg viewBox="0 0 24 24"><path d="M7.5 8.5a4.5 4.5 0 1 1 7.5 3.3c-2 1.5-3 1.6-3 4M12 20v.1" stroke-width="2.7"/></svg></button>
+</nav>
+<aside id="lab" hidden>
+ <header><strong id="chip">DMG</strong><span id="fps"></span>
+ <button id="enlarge" aria-label="Expand inspector" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6m-6 0 6-6M10 20H4v-6m6 0-6 6"/><path d="M14 4v6h6M14 10l6-6M4 14h6v6M10 14l-6 6"/></svg></button><button class="close" aria-label="Close inspector">×</button></header>
+ <div class="pair"><div><button id="bank" title="Change tile bank">Tiles</button><canvas id="tiles" aria-label="Video memory tiles" width="128" height="192"></canvas><output id="tileId">8000–97FF</output></div><div>Memory<canvas id="ram" aria-label="Memory pages, blue reads and red writes" width="128" height="128"></canvas><output id="address">00–FF</output><small><i></i>Read <i></i>Write</small></div></div>
+ <p>Sound channels <small>· 16 ms</small></p><canvas id="waves" aria-label="Pulse 1, Pulse 2, Wave and Noise over 16 milliseconds" width="288" height="88"></canvas>
+ <footer><button id="tick">+1 frame</button><button id="restart">Restart</button></footer>
+</aside>
+</main>
+<input id="rom" type="file" accept=".gb,.gbc,.sgb,application/octet-stream" hidden>
+<output id="notice" role="status" hidden></output>
+<dialog id="book">
+<header><strong>Saves</strong><button class="close" aria-label="Close saves">×</button></header>
+<div id="bookTitle"></div>
+<div class="quick"><output id="autosave">Ready</output><button id="saveNow">Save now</button></div>
+<div id="slots"></div>
+<output id="saveReport" role="status"></output>
+<label class="pref">Monochrome screen <select id="palette"><option value="0">Silver</option><option value="1">Leaf</option><option value="2">Amber</option></select></label>
+<label class="pref">Resume on open <input id="resume" type="checkbox" checked></label>
+<p id="storageNote"></p>
+</dialog>
+<dialog id="guide">
+<header><strong>Dot Pocket</strong><button class="close" aria-label="Close help">×</button></header>
+<div id="hints"></div>
+<p>Pick a cartridge or drop a .gb or .gbc file anywhere. Files stay on this device.</p>
+<dl><dt>Move</dt><dd>Arrows or WASD</dd><dt>A · B</dt><dd>X · Z</dd><dt>Start · Select</dt><dd>Enter · Shift</dd><dt>Pause</dt><dd>Space</dd><dt>Rewind</dt><dd>Hold R</dd><dt>Saves</dt><dd>K</dd><dt>Sound · Inspect</dt><dd>M · I</dd></dl>
+<p>Tap the screen for A in the included games, or connect a gamepad. Hold the left trigger to rewind.</p><p id="privacy"></p>
+<footer><button id="save">Save now</button><button id="reset">Restart</button></footer>
+</dialog>
+<script>/*CONSOLE*/</script>
+</body></html>

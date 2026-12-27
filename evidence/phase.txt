@@ -1,0 +1,20 @@
+overlap CGB-C native and WebAssembly match the frozen predictions
+0 changed bytes of 7680
+overlap CGB-E native and WebAssembly match the frozen predictions
+0 changed bytes of 7680
+vblank CGB-C native and WebAssembly match the frozen predictions
+phase0 3 oam offset 9D unguarded 9D guarded A0
+phase0 5 oam offset 9B unguarded 9B guarded A0
+phase0 7 oam offset 99 unguarded 99 guarded A0
+phase0 9 oam offset 97 unguarded 97 guarded A0
+phase0 11 oam offset 95 unguarded 95 guarded A0
+phase1 4 oam offset 9C unguarded 9C guarded A0
+phase1 6 oam offset 9A unguarded 9A guarded A0
+phase1 8 oam offset 98 unguarded 98 guarded A0
+phase1 10 oam offset 96 unguarded 96 guarded A0
+phase1 12 oam offset 94 unguarded 94 guarded A0
+phase1 20 oam offset 8C unguarded 8C guarded A0
+11 changed bytes of 7680
+A single injected error at FE9C was rejected.
+vblank CGB-E native and WebAssembly match the frozen predictions
+0 changed bytes of 7680

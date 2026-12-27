@@ -1,0 +1,43 @@
+{"browser":"Chrome/156.0.8078.47","width":390,"height":844,"rate":4,"readyMs":695}
+{"seconds":10.465,"fps":60.1,"speed":1.0063,"audioSchedulingGaps":0}
+Docked inspector kept Left and A available and expanded on request.
+Restored snapshot held still. Rotation held still. Two landscape touches gave Left + A, then released.
+Touch, keys, simulated standard gamepad, rewind, memory activity, pause, private save bridge, cartridge switch and file drop passed.
+{"browser":"Chrome/156.0.8078.47","width":390,"height":844,"rate":4,"readyMs":785}
+{"hz":44100,"samples":264600,"peak":0.18810562789440155,"unequalStereo":0,"maxNearSilentSamples":1,"risingEdges":3097,"gaps":0}
+
+Additional load test using node check/phone.mjs 4 --audio --minute
+The initial attempt under simultaneous browser audits missed the measurement timeout. No complete signal measurement was obtained on that attempt. The repeat below ran with less CPU contention. The meter now counts missing input blocks once the signal starts. The elapsed time is host time. The sample count is one minute on Chromium's audio clock.
+{"browser":"Chrome/156.0.8078.47","width":390,"height":844,"rate":4,"readyMs":1301}
+{"hz":44100,"samples":2646000,"peak":0.21617895364761353,"unequalStereo":0,"maxNearSilentSamples":1,"risingEdges":30965,"minPeriod":85,"maxPeriod":86,"gaps":0,"elapsedMs":62956,"speed":0.9922}
+
+Longer gameplay run on the released player, node check/phone.mjs 4 --minute
+{"browser":"Chrome/156.0.8078.47","width":390,"height":844,"rate":4,"readyMs":694}
+{"seconds":60.297,"fps":59.75,"speed":1.0005,"audioSchedulingGaps":1}
+Docked inspector kept Left and A available and expanded on request.
+Restored snapshot held still. Rotation held still. Two landscape touches gave Left + A, then released.
+Touch, keys, simulated standard gamepad, rewind, memory activity, pause, private save bridge, cartridge switch and file drop passed.
+
+Experiment with the same machine using 94 ms initial lead instead of 68 ms. The increased latency did not eliminate gaps on this run. Independent runs do not have identical host load. A scheduling gap indicates the next packet would start less than 4 ms ahead of the audio clock. The metric is not an acoustic measurement.
+{"browser":"Chrome/156.0.8078.47","width":390,"height":844,"rate":4,"readyMs":572}
+{"seconds":60.265,"fps":59.39,"speed":0.9943,"audioSchedulingGaps":2}
+Docked inspector kept Left and A available and expanded on request.
+Restored snapshot held still. Rotation held still. Two landscape touches gave Left + A, then released.
+Touch, keys, simulated standard gamepad, rewind, memory activity, pause, private save bridge, cartridge switch and file drop passed.
+
+Deliberate 135 ms stall after the ordinary play interval. The early harness produced the following timing measurements before a separate rewind assertion compared against a stale timestamp. A shorter retry also measured recovery but could not load the file-drop fixture in the temporary folder. Neither was counted as a complete pass.
+{"browser":"Chrome/156.0.8078.47","width":390,"height":844,"rate":4,"readyMs":611}
+{"seconds":60.229,"fps":59.74,"speed":1.0002,"audioSchedulingGaps":0}
+{"intentionalStallMs":135,"initialGaps":1,"furtherGaps":0,"speedAfter":0.9971}
+{"browser":"Chrome/156.0.8078.47","width":390,"height":844,"rate":4,"readyMs":535}
+{"seconds":10.229,"fps":59.73,"speed":1,"audioSchedulingGaps":1}
+{"intentionalStallMs":135,"initialGaps":1,"furtherGaps":0,"speedAfter":1.0016}
+
+Complete run using the corrected check and all cartridge fixtures
+node check/phone.mjs 4 --stall
+{"browser":"Chrome/156.0.8078.47","width":390,"height":844,"rate":4,"readyMs":463}
+{"seconds":10.2,"fps":59.51,"speed":0.9963,"audioSchedulingGaps":0}
+{"intentionalStallMs":135,"initialGaps":1,"furtherGaps":0,"speedAfter":1.0165}
+Docked inspector kept Left and A available and expanded on request.
+Restored snapshot held still. Rotation held still. Two landscape touches gave Left + A, then released.
+Touch, keys, simulated standard gamepad, rewind, memory activity, pause, private save bridge, cartridge switch and file drop passed.

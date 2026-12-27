@@ -1,0 +1,11 @@
+node capture/audit.mjs game-boy-test-roms-v7.0.zip --all --rgb
+Chromium 156.0.8078.47
+510 PNG comparisons, 0 differences between native and browser mismatch counts.
+510 full RGB comparisons, 0 frames with a difference between native and browser output.
+
+Each browser check loaded the supplied archive and compared the live WebAssembly frame with the PNG at the recorded dot. Both builds reported the same number of differing pixels in each case. This includes failed pictures. A fresh native probe also reproduced the entire browser LCD output, byte for byte at all 11,750,400 positions across these frames. The RGB check precedes low-bit masking for the reference comparison.
+
+SHA-256
+80cb32d2447bd743f0351d84b2ce37c2f3e7f739251574b56738d127a3fdf373  core/machine.wasm
+e4555ef992ddfc6c6589c610bd208d23f9f49f81c64f62c1d380b4f2440a0bf8  bench.html
+e2b015768cf02944835264d82d632bba73ef23dd03922da1e6472f52762c000d  score.json

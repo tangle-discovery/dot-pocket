@@ -1,0 +1,13 @@
+{"version": 1, "settings": "first integrated scorer", "roms": 3696, "board": 253, "judge": "measured by native scorer", "cost": "not on file"}
+{"version": 2, "settings": "boot and PPU revisions", "roms": 3841, "board": 254, "judge": "measured by native scorer", "cost": "not on file"}
+{"version": 3, "settings": "CPU conflicts, LCD revisions and DMA", "roms": 4099, "board": 261, "judge": "measured by native scorer", "cost": "not on file"}
+{"version": 4, "settings": "window, sound and double speed", "roms": 4189, "board": 261, "judge": "measured by native scorer", "cost": "not on file"}
+{"version": 5, "settings": "startup phase and binary captures", "roms": 4216, "board": 261, "judge": "measured by native scorer", "cost": "not on file"}
+{"version": 6, "settings": "line counter, STAT and inferred microtest standards", "roms": 4279, "board": null, "judge": "measured by native scorer", "cost": "not on file"}
+{"version": 7, "settings": "STAT interrupt and AGE controls", "roms": 4307, "board": 261, "judge": "measured by native scorer", "cost": "not on file"}
+{"version": 8, "settings": "speed change DMA and palette timing", "roms": 4351, "board": 261, "judge": "measured by native scorer", "cost": "not on file"}
+{"version": 9, "settings": "HBlank and VBlank pulse, TIMA and LCDC", "roms": 4393, "board": 261, "judge": "measured by native scorer", "cost": "not on file"}
+{"version": 10, "settings": "Window, STAT, joypad sequence, startup palettes and diagnostic checks", "roms": 4420, "board": null, "judge": "measured by native scorer", "cost": "not on file"}
+{"version": 11, "settings": "DMG DMA bus, page polarity, HBlank, VBlank, serial", "roms": 4441, "board": 261, "judge": "measured by native scorer", "cost": "not on file"}
+{"version": 12, "settings": "DMA captures and scroll interpretation on unchanged candidate 11", "roms": 4447, "board": 261, "judge": "native scorer, same machine as 11 on candidate 12", "cost": "not on file"}
+{"version": 13, "settings": "DMA priority, shared cable clock, sprite reconstructions and active PNGs", "roms": 4461, "board": 261, "judge": "measured by native scorer", "cost": "not on file"}

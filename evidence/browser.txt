@@ -1,0 +1,17 @@
+Chromium 156.0.8078.47
+node capture/audit.mjs game-boy-test-roms-v7.0.zip --all --captures=path/to/test/hwtests
+32 register or memory readings, 0 differences between native and browser output.
+
+node capture/audit.mjs game-boy-test-roms-v7.0.zip --all --memory
+913 register or memory readings, 0 differences between native and browser output.
+
+The 32 full reference captures above are a subset of the 913 memory and register checks. The viewer exercised every external RAM dump, including the 22 transfer captures. See captures.txt for the first mismatches.
+The same machine and scoring data were also checked on all 516 PNGs and 4,686 digit strips. The viewer at that point differed only in the selection and address field for raw hardware captures. Its recorded hashes and counts are in browser-address.txt. The raw RGB channels agreed across 11,888,640 pixels. This includes the 15 images that failed against their references.
+Together the three categories cover 6,115 of 6,409 checks. The remaining 294 have no claim of independent browser parity here. These include audio changes at a different sampling rate, serial bytes and Super Game Boy observations.
+
+SHA-256
+267ba800b0d8b4d33be43c5706544d8fd929ef027c609de99ee1d2af2b401339  core/machine.wasm
+08b58586314921d3b5459cd234169a3589037406690b38bc1cebbffa5dcfd54c  index.html
+4769ee833f0684b81068084aa7e945159c87f1c9c3cdefeeb0a3077809e5c993  bench.html
+1098980cf51bf12f13cf0ea2dcef6b3cda354ba5c9d82e616c2e6a693ceb7dea  score.json
+ea10ab1d7211ba5d1b123b98eb19758372d80ad1644b3f5072ec25d630f5933e  board.json

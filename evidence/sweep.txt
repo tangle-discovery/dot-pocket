@@ -1,0 +1,24 @@
+4510 ROMs accounted for
+png detected injected error
+ten objects detected injected error
+object pulse detected injected error
+interrupt digits detected injected error
+DMA dump detected injected error
+palette dump detected injected error
+cart RAM detected injected error
+DMG register viewer detected injected error
+window counters detected injected error
+TIMA and 8000 detected injected error
+LCDC pattern detected injected error
+VCD address detected injected error
+VCD LCD detected injected error
+DMG pattern detected injected error
+write and read 8000 detected injected error
+VRAM SHA256 detected injected error
+channel 4 detected injected error
+hidden sprites detected injected error
+LCDC LY mode detected injected error
+registers detected injected error
+FF82 detected injected error
+glyphs detected injected error
+audio detected injected error

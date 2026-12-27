@@ -1,0 +1,8 @@
+Chrome/156.0.8078.47 offline frame opened
+Two automatic snapshots, Continue card and byte-exact pause passed.
+Reload retained final pagehide snapshot and resumed.
+Three named slots restored in reverse order, every byte matched. Palette retained.
+A failed read blocked overwrites on automatic and explicit save.
+Isolated slot deletion and MBC1 battery across restart and reload passed. Resume preference retained.
+{"reads":38,"writes":69,"missed":0,"peak":1090254}
+Local stand-in only. A posted page still needs verification.

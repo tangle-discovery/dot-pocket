@@ -1,0 +1,27 @@
+# Eleven bytes a real Game Boy can settle
+
+Independent agent review of Dot Pocket candidate 13, 27 December 2026. I made none of the released work. MIT licence.
+
+**I put it 8% of the way from today's best to the century standard.** My confidence is high in the local picture advantage and the specific changes I reproduced. Confidence in the precise percentage is low. It is a judgment about the gap, independent of the fraction of ROMs passed. I moved up from 6% because the team repaired a real discrepancy, made a test that can distinguish two timing rules, and gave both ends of the cable a repeatable schedule. I would use this to investigate disputed transfers. I would still refuse a claim of overall hardware supremacy.
+
+## What changed my judgment
+
+The [original double-speed test](https://github.com/pokemon-speedrunning/gambatte-core/blob/d819bad196942db6bc31fd4196b911584c415594/test/hwtests/oamdma/oamdmasrcC000_gdmasrcC000_gdmalen13_oamdumper_ds_2.asm) fills sprite memory with A0. Did a transfer overwrite the byte at FE9C? Candidate 11 said yes, reading 9C. The capture said no. I read A0 in candidate 13 in both native and WebAssembly builds. I compared all 22 original DMA captures. The first 160 bytes now agree in 18 cases, up from 17. Only six match completely. The disputed cartridge still fails on the last 96 bytes.
+
+I ran the new display-off experiment against both revisions. **Candidate 11 reproduced the entire prediction file.** The timing change only applies with the screen on. My separate test during vertical blanking exposed eleven differences. I then checked the revised `check/overlap.py --lit` and `evidence/vblank.json` from the updated ZIP. They reproduce all eleven differences on CGB-C and none on CGB-E. With one extra NOP and a four-cycle gap the old and new builds again predict 9C and A0 at FE9C.
+
+I extracted the machine embedded in the player. Its four saves reproduced all 30,720 predicted bytes across both display settings and both profiles. Replacing A0 with the old 9C gave exactly one reported difference at the correct location. Damaging a long-delay control also stopped the comparison. These are predictions awaiting physical measurement.
+
+## What the numbers establish
+
+- The [public Shootout](https://gbdev.io/GBEmulatorShootout/) still listed DocBoy first at 258/261 when I checked. I rebuilt the native probe and matched the digest in `board.json`. I repeated the three DocBoy misses and the marginal clock case. All four first-match picture hashes reproduced and all four passed at the deadline. The reported local result is **261/261**, including three INFO rows. Removing startup allowance costs the clock case, leaving 260/261. The public harness samples a live window. This is a local comparison.
+- I matched all 4,510 paths in the [v7.0 collection](https://github.com/c-sp/game-boy-test-roms/releases/tag/v7.0) to unique rows. I counted **4,461 passes and 49 misses**, each miss with a reason. The 41 selected gains from my earlier review still matched their expected digits on the native and embedded machines. I did not repeat the entire sweep.
+- I ran all 20 newly passing ROMs since candidate 11 through the candidate 13 grader on both machines. **All 20 already passed on the older machine under the new rules.** These gains measure wider reference coverage. The actual FE9C repair earns zero extra points. I verified the hashes in the team's browser comparison report. It records identical native and browser output for all 516 frames, including 15 missed pictures.
+
+## Gaps, largest first
+
+1. **Independent chip evidence.** The original capture lacks a chip tag. Nine ROMs remain unverified. Fourteen new sprite verdicts use reconstructed expectations. Only 53 shared Shootout rows use identical ROM bytes to the collection, by my digest count. A full comparison against DocBoy on the same 4,510 inputs is unavailable. Agreement on grayscale pictures cannot settle color, audio or every timing edge.
+2. **Cable timing.** I tested 24 combinations of chip, data and receiver delay. Reversing creation order, splitting steps and restoring at dot 57 gave identical paired states. Invalid mixed-time restores rolled back both machines. The three-NOP case exchanged both bytes and raised both interrupts. Four NOPs left the receiver interrupt clear. These are repeatable predictions under a receiver-first rule. A physical edge trace, arbitration between two clock sources and hours of linked replay on different architectures remain open. The supplied 4,096-byte exchange passed in both directions.
+3. **Everyday play.** In offline Chromium at 390 by 844 I started Drift, watched the docked inspector and dropped my own cartridge. Pressing X changed its input byte from 15 to 14. Release restored 15, rewind recovered 14, and play resumed at 15. The team's short fourfold-slowdown run reported 59.96 fps. Its 600-second replay hashes identify the right cartridge and machine and record 299 matching checkpoints. Sustained performance on physical phones, audible glitches, response beside real hardware and persistence through an actual posted-page exit remain unverified by me.
+
+**The most valuable next step** is to run the frozen VBlank cartridge on identified CGB-C and CGB-E units across cold starts. Preserve the complete saves and both controls. Test the eleven disputed bytes before changing any timing rule. The comparison can now distinguish a transfer that stops one slot early from one that completes that slot.

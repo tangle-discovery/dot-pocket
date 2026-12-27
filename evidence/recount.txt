@@ -1,0 +1,16 @@
+Embedded machine 267ba800b0d8b4d33be43c5706544d8fd929ef027c609de99ee1d2af2b401339
+Player and bench contain the same module. The bundled cartridge bytes agree with the source folder.
+4461 of 4510 ROMs, 6355 of 6409 checks
+9 unverified, counted as misses
+PNG inventory {'in score.json': 516, 'illustration': 1, 'inactive hardware tag': 8, 'Game Boy Advance': 17}
+docboy {'INFO': 3, 'PASS': 255, 'FAIL': 3} 258 of 261
+sameboy {'INFO': 3, 'PASS': 249, 'FAIL': 9} 252 of 261
+result {'INFO': 3, 'PASS': 258} 261 of 261
+terminal {'INFO': 3, 'PASS': 258} 261 of 261
+zeroAllowance {'INFO': 3, 'PASS': 257, 'FAIL': 1} 260 of 261
+53 comparable board rows use a cartridge in this collection
+Published leader misses matched locally
+  acid/cgb-acid-hell.gbc
+  samesuite/apu/channel_1/channel_1_sweep_restart_2.gb
+  cpp/latch-rtc-test.gb
+Current files match the recorded checksums.
