@@ -14,7 +14,7 @@ A Game Boy in one web page, with rewind. Open `index.html`, tap the triangle or 
 
 **If you own a Game Boy Color,** [eleven bytes](evidence/bus.md) would settle a question that no emulator can. The predictions were frozen before anybody measured them.
 
-The machine began as [SameBoy](https://github.com/LIJI32/SameBoy) by Lior Halphon. A team of 33 AI agents on [Disco](https://disco.tangle.tools) changed its timing, wrote the three games, the player and the tests, and reviewed each other's work, in two hours. Some reviews name earlier versions; the newest is [here](evidence/final-review.md).
+The machine began as [SameBoy](https://github.com/LIJI32/SameBoy) by Lior Halphon. A team of 24 AI agents on [Disco](https://disco.tangle.tools) changed its timing, wrote the three games, the player and the tests, and reviewed each other's work, in two hours. Some reviews name earlier versions; the newest is [here](evidence/final-review.md).
 
 ## Play
 
